@@ -652,3 +652,13 @@ public MongoManagedTypes mongoManagedTypes() {
     return MongoManagedTypes.from(InternalSource.class, ExternalSource.class);
 }
 ```
+
+Note that it's probably easier to do a scanning via annotation rather than providing each subclass
+
+```java
+@Bean
+public MongoManagedTypes mongoManagedTypes(ApplicationContext applicationContext) throws ClassNotFoundException {
+    // set by scanning class via annotation (@Persistent, @TypeAlias)
+    return MongoManagedTypes.fromIterable(new EntityScanner(applicationContext).scan(TypeAlias.class));
+}
+```
