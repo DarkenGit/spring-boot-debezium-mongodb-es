@@ -1,0 +1,15 @@
+meta {
+  name: persons_2
+  type: http
+  seq: 3
+}
+
+delete {
+  url: localhost:8080/api/v1/persons/{{id}}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,29 @@
+meta {
+  name: persons
+  type: http
+  seq: 1
+}
+
+post {
+  url: localhost:8080/api/v1/persons
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "name": "joseph",
+      "description": "hello world",
+      "hashTags": ["hello", "world"]
+  }
+}
+
+script:post-response {
+  const jsonData = res.getBody();
+  bru.setVar("id", jsonData.id);
+  
+}
+
+settings {
+  encodeUrl: true
+}
