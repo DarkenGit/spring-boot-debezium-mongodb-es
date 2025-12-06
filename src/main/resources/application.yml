@@ -1,7 +1,7 @@
 spring:
   data:
     mongodb:
-      uri: mongodb://root:password@localhost:27017/source?directConnection=true&authSource=admin
+      uri: mongodb://admin:password@localhost:27017/source?authSource=admin&replicaSet=mgrs
 
 dbz:
   offset:

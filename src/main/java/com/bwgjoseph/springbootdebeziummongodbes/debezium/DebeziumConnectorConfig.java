@@ -32,7 +32,7 @@ public class DebeziumConnectorConfig {
                 .with(CommonConnectorConfig.SCHEMA_NAME_ADJUSTMENT_MODE, "none") // has default
                 .with(CommonConnectorConfig.EVENT_PROCESSING_FAILURE_HANDLING_MODE, EventProcessingFailureHandlingMode.FAIL)
                 // mongo connector specific properties
-                .with(MongoDbConnectorConfig.CONNECTION_STRING, "mongodb://root:password@localhost:27017/source?directConnection=true&authSource=admin")
+                .with(MongoDbConnectorConfig.CONNECTION_STRING, "mongodb://admin:password@localhost:27017/source?authSource=admin&replicaSet=mgrs")
                 // .with(MongoDbConnectorConfig.USER, "root")
                 // .with(MongoDbConnectorConfig.PASSWORD, "password")
                 // .with(MongoDbConnectorConfig.AUTH_SOURCE, "admin") // has default
