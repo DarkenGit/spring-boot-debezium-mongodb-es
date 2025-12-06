@@ -603,3 +603,52 @@ It works out of the box
 
 ---
 
+Possibly look into using https://debezium.io/documentation/reference/2.2/development/converters.html
+
+---
+
+:: 7 Dec 2025
+
+When trying to perform a PUT request, the update did not go through and throws the following exception
+
+```console
+org.springframework.data.mapping.MappingException: No property b found on entity class com.bwgjoseph.springbootdebeziummongodbes.mongo.InternalSource to bind constructor parameter to
+	at org.springframework.data.mapping.model.PersistentEntityParameterValueProvider.getParameterValue(PersistentEntityParameterValueProvider.java:69) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mapping.model.ValueExpressionParameterValueProvider.getParameterValue(ValueExpressionParameterValueProvider.java:56) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mapping.model.ClassGeneratingEntityInstantiator.extractInvocationArguments(ClassGeneratingEntityInstantiator.java:301) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mapping.model.ClassGeneratingEntityInstantiator$EntityInstantiatorAdapter.createInstance(ClassGeneratingEntityInstantiator.java:273) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mapping.model.ClassGeneratingEntityInstantiator.createInstance(ClassGeneratingEntityInstantiator.java:98) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter.read(MappingMongoConverter.java:570) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter.readDocument(MappingMongoConverter.java:522) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter$DefaultConversionContext.convert(MappingMongoConverter.java:2420) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+```
+
+This is because Spring Data MongoDB requires all concrete subclasses to have a public no-args constructor to use during instantiation.
+
+However, even after adding a no-args constructor, there's another exception thrown
+
+```console
+org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.bwgjoseph.springbootdebeziummongodbes.mongo.Source]: Class is abstract
+	at org.springframework.data.mapping.model.ClassGeneratingEntityInstantiator$MappingInstantiationExceptionEntityInstantiator.createInstance(ClassGeneratingEntityInstantiator.java:342) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mapping.model.ClassGeneratingEntityInstantiator.createInstance(ClassGeneratingEntityInstantiator.java:98) ~[spring-data-commons-3.5.6.jar:3.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter.read(MappingMongoConverter.java:570) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter.readDocument(MappingMongoConverter.java:522) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter$DefaultConversionContext.convert(MappingMongoConverter.java:2420) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter$ConversionContext.convert(MappingMongoConverter.java:2232) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter.readCollectionOrArray(MappingMongoConverter.java:1505) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+	at org.springframework.data.mongodb.core.convert.MappingMongoConverter$DefaultConversionContext.convert(MappingMongoConverter.java:2397) ~[spring-data-mongodb-4.5.6.jar:4.5.6]
+```
+
+Basically, this is an issue when we have complex nested class (in this case, `Source` class) as Spring Data uses `_class` to "deserialize" the class. 
+
+See [Nested field with @TypeAlias works when first operation is write and fails when read](https://github.com/spring-projects/spring-data-mongodb/issues/4599) 
+
+The solution seem to be providing the hint of the typed-mapping,
+
+```java
+@Bean
+public MongoManagedTypes mongoManagedTypes() {
+    // provide each concrete subclass of the abstract nested class
+    return MongoManagedTypes.from(InternalSource.class, ExternalSource.class);
+}
+```

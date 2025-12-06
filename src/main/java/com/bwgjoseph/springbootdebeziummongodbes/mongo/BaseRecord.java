@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 
 import lombok.Getter;
@@ -13,6 +14,7 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @ToString
 @SuperBuilder(toBuilder = true)
+@NoArgsConstructor
 public class BaseRecord {
     @Id
     private String id;

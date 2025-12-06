@@ -2,6 +2,7 @@ package com.bwgjoseph.springbootdebeziummongodbes.mongo;
 
 import java.util.List;
 
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.TypeAlias;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -19,6 +20,7 @@ import lombok.extern.jackson.Jacksonized;
 @TypeAlias(value = "person")
 @Document(collection = "persons")
 @Jacksonized
+@NoArgsConstructor
 public class Person extends BaseRecord {
     private String name;
     private String description;

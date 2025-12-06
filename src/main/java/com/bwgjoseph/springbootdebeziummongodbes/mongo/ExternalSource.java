@@ -1,5 +1,6 @@
 package com.bwgjoseph.springbootdebeziummongodbes.mongo;
 
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.TypeAlias;
 
 import lombok.Getter;
@@ -12,6 +13,7 @@ import lombok.extern.jackson.Jacksonized;
 @ToString(callSuper = true)
 @Jacksonized
 @TypeAlias("source.external")
+@NoArgsConstructor
 public class ExternalSource extends Source {
     private String external;
 }
