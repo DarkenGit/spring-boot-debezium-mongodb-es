@@ -34,13 +34,13 @@ The above is my mistake, it is spring-boot that brings in the older driver, I ju
 
 ```xml
 <properties>
-		<!--
-			Spring 2.7.12 brings in mongo 4.6.1 but debezium relies on 4.7.1
-			Manually define to prevent debezium from using 4.6.1
-			See https://issues.redhat.com/browse/DBZ-6181
-		-->
-		<mongodb.version>4.7.1</mongodb.version>
-	</properties>
+  <!--
+    Spring 2.7.12 brings in mongo 4.6.1 but debezium relies on 4.7.1
+    Manually define to prevent debezium from using 4.6.1
+    See https://issues.redhat.com/browse/DBZ-6181
+  -->
+  <mongodb.version>4.7.1</mongodb.version>
+</properties>
 ```
 
 ---
@@ -600,3 +600,6 @@ It works out of the box
 2023-06-11 17:19:36.904  INFO 21904 --- [pool-2-thread-1] c.b.s.debezium.StructWrapper             : Attempting to convert to mongo clazz class com.bwgjoseph.springbootdebeziummongodbes.mongo.Person
 2023-06-11 17:19:37.048  INFO 21904 --- [pool-2-thread-1] c.b.s.d.DebeziumSourceEventListenerV5    : mongo record Person(super=BaseRecord(id=648591a89d365116db685179, createdAt=2023-06-11T17:19:36.329, updatedAt=2023-06-11T17:19:36.329, occurredAt=2023-06-11T09:19:36.334Z, sources=[InternalSource(super=Source(sourceType=INTERNAL, obtainedAt=2023-06-11T17:19:36.329, remarks=internal remarks), internal=internal), ExternalSource(super=Source(sourceType=EXTERNAL, obtainedAt=2023-06-11T17:19:36.329, remarks=external remarks), external=external)]), name=joseph, description=hello world, hashTags=[hello, world], dob=2023-06-11, location=Point [x=100.300000, y=1.340000])
 ```
+
+---
+

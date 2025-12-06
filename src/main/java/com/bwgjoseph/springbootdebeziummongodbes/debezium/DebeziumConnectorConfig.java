@@ -1,5 +1,6 @@
 package com.bwgjoseph.springbootdebeziummongodbes.debezium;
 
+import io.debezium.embedded.EmbeddedEngineConfig;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 
@@ -7,7 +8,6 @@ import io.debezium.config.CommonConnectorConfig;
 import io.debezium.config.CommonConnectorConfig.EventProcessingFailureHandlingMode;
 import io.debezium.config.Configuration;
 import io.debezium.connector.mongodb.MongoDbConnectorConfig;
-import io.debezium.embedded.EmbeddedEngine;
 
 @org.springframework.context.annotation.Configuration
 public class DebeziumConnectorConfig {
@@ -20,11 +20,11 @@ public class DebeziumConnectorConfig {
     public Configuration mongodbConnector() {
         return Configuration.create()
                 // engine properties
-                .with(EmbeddedEngine.ENGINE_NAME, "sbd-mongodb-cdc")
-                .with(EmbeddedEngine.CONNECTOR_CLASS, "io.debezium.connector.mongodb.MongoDbConnector")
-                .with(EmbeddedEngine.OFFSET_STORAGE, "org.apache.kafka.connect.storage.FileOffsetBackingStore")
-                .with(EmbeddedEngine.OFFSET_STORAGE_FILE_FILENAME, storageFile)
-                .with(EmbeddedEngine.OFFSET_FLUSH_INTERVAL_MS, "60000")
+                .with(EmbeddedEngineConfig.ENGINE_NAME, "sbd-mongodb-cdc")
+                .with(EmbeddedEngineConfig.CONNECTOR_CLASS, "io.debezium.connector.mongodb.MongoDbConnector")
+                .with(EmbeddedEngineConfig.OFFSET_STORAGE, "org.apache.kafka.connect.storage.FileOffsetBackingStore")
+                .with(EmbeddedEngineConfig.OFFSET_STORAGE_FILE_FILENAME, storageFile)
+                .with(EmbeddedEngineConfig.OFFSET_FLUSH_INTERVAL_MS, "60000")
                 // connector specific properties
                 .with(CommonConnectorConfig.TOPIC_PREFIX, "dbz")
                 .with(CommonConnectorConfig.SNAPSHOT_DELAY_MS, "100")
