@@ -3,6 +3,7 @@ package com.bwgjoseph.springbootdebeziummongodbes.debezium;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import jakarta.annotation.PostConstruct;
@@ -56,6 +57,10 @@ public class DebeziumSourceEventListenerV5 {
         SourceRecord sourceRecord = sourceRecordRecordChangeEvent.record();
         Struct sourceRecordKey = (Struct) sourceRecord.key();
         Struct sourceRecordValue = (Struct) sourceRecord.value();
+        
+        log.info("sourceRecord {}", sourceRecord);
+        log.info("sourceRecordKey {}", sourceRecordKey);
+        log.info("sourceRecordValue {}", sourceRecordValue);
 
         // on delete event, it seem that there is a second event (after delete) where the value is null
         // SourceRecord@224 "SourceRecord{sourcePartition={rs=atlas-b15fi5-shard-0, server_id=sbd-mongodb-connector}, sourceOffset={sec=1678550857, ord=1, transaction_id=null, resume_token=82640CA749000000012B022C0100296E5A1004CCDB188FE00C4DF2852FF333EE031E5646645F69640064640CA4A2F2146B0CFD4191390004}} ConnectRecord{topic='sbd-mongodb-connector.source.persons', kafkaPartition=null, key=Struct{id={"$oid": "640ca4a2f2146b0cfd419139"}}, keySchema=Schema{sbd-mongodb-connector.source.persons.Key:STRUCT}, value=null, valueSchema=null, timestamp=null, headers=ConnectHeaders(headers=)}"
@@ -93,10 +98,17 @@ public class DebeziumSourceEventListenerV5 {
 
         log.info("Key = '" + sourceRecord.key() + "' value = '" + sourceRecord.value() + "'");
     }
+    
+    private Future<?> engineFuture; 
+    
+    public boolean isEngineActive() {
+        return engineFuture != null && !engineFuture.isDone();
+    }
 
     @PostConstruct
     private void start() {
-        this.executor.execute(debeziumEngine);
+//        this.executor.execute(debeziumEngine);
+    	 this.engineFuture = this.executor.submit(debeziumEngine);
     }
 
     @PreDestroy

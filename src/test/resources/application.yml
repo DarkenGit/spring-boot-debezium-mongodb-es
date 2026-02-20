@@ -1,0 +1,15 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://admin:password@localhost:27017/source?authSource=admin&replicaSet=mgrs
+
+dbz:
+  offset:
+    file: ${user.home}/dbz_offsets.dat
+
+sbd:
+  monogdb:
+    host: mgrs/localhost:27017
+
+mongo:
+  version: v5
